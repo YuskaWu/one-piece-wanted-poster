@@ -21,6 +21,8 @@ export interface AppState extends FilterState {
   bountyFontScale: number
   bountyFontWeight: number
   bountyVerticalOffset: number
+  footerText: string
+  footerFontScale: number
 }
 
 type AppStateKey = keyof AppState
@@ -43,6 +45,8 @@ const DEFAULT_STATE: AppState = {
   bountyFontScale: 1,
   bountyFontWeight: 600,
   bountyVerticalOffset: -4,
+  footerText: '',
+  footerFontScale: 1,
   filter: '',
   posterShadow: 0,
   photoShadow: 0,

@@ -50,7 +50,8 @@ abstract class Text extends GraphicObject {
 
   beforeRenderText(): { x?: number; y?: number; maxWidth?: number } | void {}
 
-  #renderText(
+  protected renderInk(
+    text: string,
     x: number = this.x,
     y: number = this.y,
     maxWidth = this.width
@@ -58,15 +59,15 @@ abstract class Text extends GraphicObject {
     // Use 'soft-light' composition to enhance the luma of poster texture
     this.ctx.fillStyle = 'rgba(0,0,0,0.78)'
     this.ctx.globalCompositeOperation = 'soft-light'
-    this.ctx.fillText(this.formattedText, x, y, maxWidth)
-    this.ctx.fillText(this.formattedText, x, y, maxWidth)
-    this.ctx.fillText(this.formattedText, x, y, maxWidth)
+    this.ctx.fillText(text, x, y, maxWidth)
+    this.ctx.fillText(text, x, y, maxWidth)
+    this.ctx.fillText(text, x, y, maxWidth)
 
     // Use 'color' composition to preserve the luma of the text we have filled above
     // and adopt new layer to adjust the hue and chroma.
     this.ctx.fillStyle = 'rgba(84,60,48,1)'
     this.ctx.globalCompositeOperation = 'color'
-    this.ctx.fillText(this.formattedText, x, y, maxWidth)
+    this.ctx.fillText(text, x, y, maxWidth)
   }
 
   render() {
@@ -77,7 +78,7 @@ abstract class Text extends GraphicObject {
 
     const { x, y, maxWidth } = this.beforeRenderText() ?? {}
 
-    this.#renderText(x, y, maxWidth)
+    this.renderInk(this.formattedText, x, y, maxWidth)
 
     this.ctx.restore()
   }

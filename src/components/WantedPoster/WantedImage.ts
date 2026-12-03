@@ -120,6 +120,7 @@ class WantedImage {
       photoPosition,
       namePosition,
       bountyInfo,
+      footerPosition,
       boundaryOffset
     } = this.#wantedImageInfo
 
@@ -145,6 +146,7 @@ class WantedImage {
       photoPosition: calculatePosition(photoPosition),
       namePosition: calculatePosition(namePosition),
       bountyInfo: newBountyInfo,
+      footerPosition: calculatePosition(footerPosition),
       boundaryOffset: {
         left: boundaryOffset.left * scale + padding,
         right: boundaryOffset.right * scale + padding,

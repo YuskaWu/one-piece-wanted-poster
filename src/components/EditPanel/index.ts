@@ -12,6 +12,8 @@ template.innerHTML = templateContent
 class EditPanel extends HTMLElement {
   #nameInput: HTMLInputElement
   #bountyInput: HTMLInputElement
+  #footerInput: HTMLTextAreaElement
+  #footerFontScaleSlider: RangeSlider
 
   #nameSpacingSlider: RangeSlider
   #bountyFontFamilySelect: FontSelect
@@ -47,6 +49,11 @@ class EditPanel extends HTMLElement {
     this.#nameInput = shadowRoot.querySelector<HTMLInputElement>('#nameInput')!
     this.#bountyInput =
       shadowRoot.querySelector<HTMLInputElement>('#bountyInput')!
+    this.#footerInput =
+      shadowRoot.querySelector<HTMLTextAreaElement>('#footerInput')!
+    this.#footerFontScaleSlider = shadowRoot.querySelector<RangeSlider>(
+      '#footerFontScaleSlider'
+    )!
 
     this.#nameSpacingSlider =
       shadowRoot.querySelector<RangeSlider>('#nameSpacingSlider')!
@@ -97,6 +104,12 @@ class EditPanel extends HTMLElement {
           break
         case 'bounty':
           this.#bountyInput.value = value
+          break
+        case 'footerText':
+          this.#footerInput.value = value
+          break
+        case 'footerFontScale':
+          this.#footerFontScaleSlider.value = value
           break
         case 'nameSpacing':
           this.#nameSpacingSlider.value = value
@@ -167,6 +180,8 @@ class EditPanel extends HTMLElement {
 
     addListener('name', this.#storeListener)
     addListener('bounty', this.#storeListener)
+    addListener('footerText', this.#storeListener)
+    addListener('footerFontScale', this.#storeListener)
     addListener('nameSpacing', this.#storeListener)
     addListener('bountySpacing', this.#storeListener)
     addListener('bountyFontFamily', this.#storeListener)
@@ -185,6 +200,8 @@ class EditPanel extends HTMLElement {
 
     this.#nameInput.value = store.name
     this.#bountyInput.value = store.bounty.toString()
+    this.#footerInput.value = store.footerText
+    this.#footerFontScaleSlider.value = store.footerFontScale.toString()
 
     this.#nameSpacingSlider.value = store.nameSpacing.toString()
     this.#bountySpacingSlider.value = store.bountySpacing.toString()
@@ -231,6 +248,15 @@ class EditPanel extends HTMLElement {
     })
     this.#bountyOffsetSlider.addEventListener('input', () => {
       store.bountyVerticalOffset = parseFloat(this.#bountyOffsetSlider.value)
+    })
+
+    // footer
+    this.#footerInput.addEventListener(
+      'input',
+      () => (store.footerText = this.#footerInput.value)
+    )
+    this.#footerFontScaleSlider.addEventListener('input', () => {
+      store.footerFontScale = parseFloat(this.#footerFontScaleSlider.value)
     })
 
     // filter

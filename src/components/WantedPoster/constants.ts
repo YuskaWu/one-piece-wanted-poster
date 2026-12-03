@@ -16,6 +16,8 @@ export const ONE_PIECE_WANTED_IMAGE: WantedImageInfo = {
     bellyMarginRight: 18,
     fontSize: 52.5
   },
+  // the disclaimer at the bottom left, on the left of "MARINE"
+  footerPosition: { x: 70, y: 1040, width: 422, height: 64 },
   boundaryOffset: {
     left: 10,
     right: 10,
