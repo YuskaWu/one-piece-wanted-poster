@@ -125,6 +125,14 @@ class App extends HTMLElement {
             'photo-shadow': value.toString()
           })
           break
+        case 'footerText':
+          this.#setWantedPosterAttributes({ 'footer-text': value.toString() })
+          break
+        case 'footerFontScale':
+          this.#setWantedPosterAttributes({
+            'footer-font-scale': value.toString()
+          })
+          break
         case 'name':
         case 'bounty':
         case 'filter':
@@ -232,12 +240,16 @@ class App extends HTMLElement {
       'bounty-font-family': store.bountyFontFamily,
       'bounty-font-weight': store.bountyFontWeight.toString(),
       'bounty-vertical-offset': store.bountyVerticalOffset.toString(),
-      filter: store.filter
+      filter: store.filter,
+      'footer-text': store.footerText,
+      'footer-font-scale': store.footerFontScale.toString()
     })
 
     addListener('photoUrl', this.#storeListener)
     addListener('name', this.#storeListener)
     addListener('bounty', this.#storeListener)
+    addListener('footerText', this.#storeListener)
+    addListener('footerFontScale', this.#storeListener)
     addListener('nameSpacing', this.#storeListener)
     addListener('bountyFontFamily', this.#storeListener)
     addListener('bountySpacing', this.#storeListener)

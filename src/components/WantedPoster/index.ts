@@ -5,6 +5,7 @@ import { getFitScale } from './utils'
 import type { PosterCanvasElement, PosterRenderingContext2D } from './types'
 
 import Bounty from './Bounty'
+import Footer from './Footer'
 import Name from './Name'
 import Photo from './Photo'
 import PhotoResizer from './PhotoResizer'
@@ -23,7 +24,9 @@ const ATTRIBUTES = [
   'photo-url',
   'filter',
   'poster-shadow',
-  'photo-shadow'
+  'photo-shadow',
+  'footer-text',
+  'footer-font-scale'
 ] as const
 
 type Attributes = typeof ATTRIBUTES
@@ -40,6 +43,7 @@ class WantedPoster extends HTMLElement {
   #photoResizer: PhotoResizer
   #name: Name
   #bounty: Bounty
+  #footer: Footer
   #wantedImage: WantedImage
   #status: 'init' | 'loading' | 'success' | 'error'
 
@@ -73,6 +77,7 @@ class WantedPoster extends HTMLElement {
     this.#photo = new Photo(ctx)
     this.#name = new Name(ctx)
     this.#bounty = new Bounty(ctx)
+    this.#footer = new Footer(ctx)
     this.#photoResizer = new PhotoResizer(ctx, this.#photo)
 
     this.#resizeObserver = new ResizeObserver(() => {
@@ -102,7 +107,8 @@ class WantedPoster extends HTMLElement {
     const rect = this.#container.getBoundingClientRect()
 
     try {
-      await this.#wantedImage.loadImage()
+      const image = await this.#wantedImage.loadImage()
+      this.#footer.createPatch(image, ONE_PIECE_WANTED_IMAGE.footerPosition)
 
       const wantedImageInfo = this.#wantedImage.setSize({
         width: rect.width,
@@ -112,6 +118,10 @@ class WantedPoster extends HTMLElement {
       })
 
       this.#name.setPosition(wantedImageInfo.namePosition)
+      this.#footer.setPosition(
+        wantedImageInfo.footerPosition,
+        this.#wantedImage.imageScale
+      )
       this.#bounty.setBountyInfo(
         wantedImageInfo.bountyInfo,
         this.#wantedImage.imageScale
@@ -204,7 +214,16 @@ class WantedPoster extends HTMLElement {
 
       case 'photo-shadow': {
         this.#photo.shadow = parseFloat(newValue) || 0
+        break
       }
+
+      case 'footer-text':
+        this.#footer.text = newValue
+        break
+
+      case 'footer-font-scale':
+        this.#footer.fontScale = parseFloat(newValue) || 1
+        break
     }
   }
 
@@ -229,6 +248,7 @@ class WantedPoster extends HTMLElement {
     const photo = new Photo(ctx)
     const name = new Name(ctx)
     const bounty = new Bounty(ctx)
+    const footer = new Footer(ctx)
 
     const image = await wantedImage.loadImage()
 
@@ -245,6 +265,10 @@ class WantedPoster extends HTMLElement {
     await bounty.loadBellyImage(wantedImageInfo.bellyImageUrl)
     name.setPosition(wantedImageInfo.namePosition)
     bounty.setBountyInfo(wantedImageInfo.bountyInfo, 1)
+    footer.createPatch(image, ONE_PIECE_WANTED_IMAGE.footerPosition)
+    footer.setPosition(wantedImageInfo.footerPosition, 1)
+    footer.text = this.getAttribute('footer-text') ?? ''
+    footer.fontScale = this.#getAttrNumberValue('footer-font-scale', 1)
     name.text = this.getAttribute('name') ?? ''
     bounty.text = this.getAttribute('bounty') ?? ''
     name.spacing = this.#getAttrNumberValue('name-spacing')
@@ -273,6 +297,7 @@ class WantedPoster extends HTMLElement {
 
     photo.render()
     wantedImage.render()
+    footer.render()
     bounty.render()
     name.render()
 
@@ -334,6 +359,10 @@ class WantedPoster extends HTMLElement {
       wantedImageInfo.bountyInfo,
       this.#wantedImage.imageScale
     )
+    this.#footer.setPosition(
+      wantedImageInfo.footerPosition,
+      this.#wantedImage.imageScale
+    )
 
     this.#photo.setBoundary(
       wantedImageInfo.photoPosition,
@@ -347,6 +376,7 @@ class WantedPoster extends HTMLElement {
     this.#ctx.clearRect(0, 0, this.#canvas.domWidth, this.#canvas.domHeight)
     this.#photo.render()
     this.#wantedImage.render()
+    this.#footer.render()
     this.#bounty.render()
     this.#name.render()
     this.#photoResizer.render()

@@ -131,6 +131,14 @@
   text-shadow: none;
 }
 
+.text-input--multiline {
+  padding: 0.5rem 0.8rem;
+  resize: none;
+  font-size: 0.85rem;
+  line-height: 1.2rem;
+  text-align: left;
+}
+
 .header {
   display: flex;
   position: relative;
